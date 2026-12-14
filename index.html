@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rizky Halilintar — Web Developer & Digital Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(79, 70, 229, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 90% 15%, rgba(16, 185, 129, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(59, 130, 246, 0.09) 0%, transparent 45%),
+        #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.06);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(79, 70, 229, 0.35);
+      box-shadow: 0 20px 38px -12px rgba(79, 70, 229, 0.14);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-2xl">
+    <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toast-text">Berhasil</span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-base shadow-md shadow-indigo-600/20 group-hover:scale-105 transition">
+          RH
+        </div>
+        <div>
+          <span id="nav-name" class="font-extrabold text-sm sm:text-base text-slate-900 block leading-tight">Rizky Halilintar</span>
+          <span class="text-[11px] font-medium text-slate-500">Web Developer & Digital Builder</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-600">
+        <a href="#proyek" class="hover:text-indigo-600 transition">Proyek</a>
+        <a href="#alur-kerja" class="hover:text-indigo-600 transition">Alur Kerja</a>
+        <a href="#brief-wa" class="hover:text-indigo-600 transition">Konsultasi & Brief</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#brief-wa" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/20 transition">
+          Pesan Website
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-20 space-y-14 sm:space-y-20">
+
+    <!-- 1. HERO & PROFIL SINGKAT -->
+    <section class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-700 text-xs font-bold">
+            <span>Pelajar SMA Kelas X • Kelas Digital</span>
+            <span>•</span>
+            <span class="text-emerald-700">Siap Bantu Proyek Usaha & Edukasi</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.14]">
+            Rizky Halilintar — <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-blue-600 to-emerald-600">Web Developer & Digital Builder</span>
+          </h1>
+
+          <p id="hero-bio" class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+            Pelajar SMA kelas X di program kelas digital yang merancang dan men-<em>deploy</em> website fungsional untuk kebutuhan usaha, katalog produk, dan media pembelajaran interaktif. Fokus pada pembuatan website yang cepat, responsif, dan terstruktur dari prototipe hingga <em>live deployment</em> menggunakan HTML, Tailwind CSS, JavaScript, integrasi Google Apps Script/Sheets, serta alur Git &amp; Vercel.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#proyek" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-lg shadow-slate-900/15 transition">
+              Lihat Proyek
+            </a>
+            <a href="#brief-wa" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/20 transition">
+              Pesan / Konsultasi Website
+            </a>
+            <a href="#alur-kerja" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs sm:text-sm font-bold transition">
+              Cek Alur Kerja
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Quick Capability Card -->
+        <div class="lg:col-span-4">
+          <div class="rounded-3xl bg-slate-900 text-white p-6 space-y-5 shadow-xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Ringkasan Keahlian</p>
+                <p class="text-lg font-extrabold mt-0.5">Prototipe hingga Live</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">Aktif</span>
+            </div>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-extrabold">✓</span>
+                <span><strong>Frontend Interaktif:</strong> HTML5, Tailwind CSS, dan JavaScript responsif untuk HP &amp; desktop.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-extrabold">✓</span>
+                <span><strong>Alur Pemesanan Praktis:</strong> Format <em>checkout</em> otomatis ke WhatsApp &amp; pencatatan data ringan.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-extrabold">✓</span>
+                <span><strong>Integrasi &amp; Hosting:</strong> Google Apps Script/Sheets serta <em>deployment</em> via Git &amp; Vercel.</span>
+              </li>
+            </ul>
+
+            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span>Proyek Tersedia</span>
+              <span id="hero-project-count" class="text-white font-extrabold">7 Proyek</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KATALOG PROYEK INTERAKTIF & FILTER KATEGORI -->
+    <section id="proyek" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Portofolio Terkurasi</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Katalog Proyek &amp; Karya</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Klik kartu proyek untuk melihat ringkasan masalah &amp; solusi, fitur utama, stack, dan tautan demo.</p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button onclick="setProjectFilter('all')" data-filter="all" class="pf-btn px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition">
+            Semua Proyek
+          </button>
+          <button onclick="setProjectFilter('ecommerce')" data-filter="ecommerce" class="pf-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/80 hover:bg-white text-slate-700 border border-slate-200 cursor-pointer transition">
+            E-Commerce &amp; Katalog
+          </button>
+          <button onclick="setProjectFilter('webapp')" data-filter="webapp" class="pf-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/80 hover:bg-white text-slate-700 border border-slate-200 cursor-pointer transition">
+            Web App &amp; Sistem
+          </button>
+          <button onclick="setProjectFilter('edukasi')" data-filter="edukasi" class="pf-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/80 hover:bg-white text-slate-700 border border-slate-200 cursor-pointer transition">
+            Edukasi &amp; Interaktif
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 3. ALUR KERJA & KEUNGGULAN LAYANAN -->
+    <section id="alur-kerja" class="glass-panel rounded-3xl p-6 sm:p-10 space-y-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Transparansi Proses</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Alur Kerja &amp; Keunggulan Layanan</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
+          Setiap proyek dikerjakan bertahap agar hasilnya sesuai kebutuhan nyata, ringan diakses, dan mudah digunakan sehari-hari.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-2xl bg-white/90 border border-slate-200/80 p-6 space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold text-sm flex items-center justify-center">1</div>
+          <h3 class="text-base font-extrabold text-slate-900">Diskusi Kebutuhan &amp; Referensi</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Menyamakan tujuan website, jenis produk/layanan, gaya visual yang diinginkan, serta alur pemesanan atau data yang dibutuhkan. Estimasi waktu disepakati sejak awal.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white/90 border border-slate-200/80 p-6 space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 font-extrabold text-sm flex items-center justify-center">2</div>
+          <h3 class="text-base font-extrabold text-slate-900">Perancangan &amp; Uji Tampilan</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Membangun struktur antarmuka responsif dan fitur interaktif, lalu menguji tampilan serta alur tombol/form agar nyaman dibuka di layar HP maupun laptop.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white/90 border border-slate-200/80 p-6 space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-sm flex items-center justify-center">3</div>
+          <h3 class="text-base font-extrabold text-slate-900">Deployment &amp; Panduan Pakai</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Mempublikasikan website ke tautan <em>live</em> (seperti Vercel) dan memberikan panduan singkat cara memperbarui konten, harga, atau alur pemesanan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Service Highlights -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+          <p class="text-xs font-extrabold text-indigo-900">Desain Responsif</p>
+          <p class="text-xs text-slate-600 mt-1">Nyaman diakses pelanggan dari HP maupun komputer.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+          <p class="text-xs font-extrabold text-emerald-900">Fokus Konversi &amp; Aksi</p>
+          <p class="text-xs text-slate-600 mt-1">Mempermudah calon pembeli mengirim pesanan terformat ke WhatsApp.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100">
+          <p class="text-xs font-extrabold text-sky-900">Struktur Ringan &amp; Rapi</p>
+          <p class="text-xs text-slate-600 mt-1">Dirancang agar efisien dimuat dan mudah dirawat.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+          <p class="text-xs font-extrabold text-amber-900">Komunikasi Terbuka</p>
+          <p class="text-xs text-slate-600 mt-1">Progres disampaikan jelas tanpa istilah teknis membingungkan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ALUR PEMESANAN / BRIEF PROYEK OTOMATIS KE WHATSAPP -->
+    <section id="brief-wa" class="glass-panel rounded-3xl p-6 sm:p-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Mulai Proyek</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+            Kirim Brief Proyek Otomatis ke WhatsApp
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Isi kebutuhan utama website Anda di formulir samping. Sistem akan menyusun ringkasan <em>brief</em> yang rapi agar diskusi berjalan cepat dan terarah.
+          </p>
+
+          <!-- Live Brief Preview Box -->
+          <div class="rounded-2xl bg-slate-900 text-slate-200 p-4 space-y-2 border border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Pratinjau Pesan Brief</span>
+              <button onclick="copyBriefText()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white cursor-pointer transition">
+                Salin Ringkasan
+              </button>
+            </div>
+            <pre id="brief-preview" class="text-[11px] whitespace-pre-wrap font-sans text-slate-300 leading-relaxed"></pre>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-3xl bg-white/90 border border-slate-200/80 p-6 sm:p-8 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="brief-client-name" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Anda / Nama Usaha *</label>
+              <input id="brief-client-name" type="text" placeholder="Contoh: Toko Berkah Jaya / Budi" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-600 outline-none text-sm font-medium bg-white" />
+            </div>
+
+            <div>
+              <label for="brief-website-type" class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Website</label>
+              <select id="brief-website-type" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-600 outline-none text-sm font-semibold bg-white">
+                <option value="Website Katalog / Toko / Konter">Website Katalog / Toko / Konter</option>
+                <option value="Landing Page Usaha / Kuliner / Jasa">Landing Page Usaha / Kuliner / Jasa</option>
+                <option value="Web App / Form / Sistem Sederhana">Web App / Form / Sistem Sederhana</option>
+                <option value="Custom">Custom</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="brief-package" class="block text-xs font-bold text-slate-700 mb-1.5">Kisaran Paket / Kebutuhan Fitur</label>
+            <select id="brief-package" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-600 outline-none text-sm font-semibold bg-white">
+              <option value="Paket Starter — Halaman Profil / Katalog Ringkas + Tombol WhatsApp">Paket Starter — Halaman Profil / Katalog Ringkas + Tombol WhatsApp</option>
+              <option value="Paket Bisnis — Katalog Interaktif + Filter/Kalkulator + Checkout WA">Paket Bisnis — Katalog Interaktif + Filter/Kalkulator + Checkout WA</option>
+              <option value="Paket Custom / Web App — Fitur Khusus / Integrasi Data / Panel Kelola">Paket Custom / Web App — Fitur Khusus / Integrasi Data / Panel Kelola</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="brief-notes" class="block text-xs font-bold text-slate-700 mb-1.5">Catatan Singkat Kebutuhan &amp; Target Waktu</label>
+            <textarea id="brief-notes" rows="4" placeholder="Ceritakan produk/jasa Anda, fitur yang diharapkan, contoh referensi (jika ada), atau target waktu penggunaan..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-600 outline-none text-sm bg-white"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+            <p class="text-xs text-slate-500">Pesan akan diarahkan langsung ke WhatsApp Rizky Halilintar.</p>
+            <button onclick="sendBriefToWhatsApp()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-extrabold shadow-lg shadow-emerald-600/20 cursor-pointer transition shrink-0">
+              Kirim Brief via WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 bg-white/70 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>© <span id="footer-year">2026</span> <strong id="footer-name" class="text-slate-800">Rizky Halilintar</strong>. Dibangun dengan fokus pada kejelasan &amp; fungsionalitas.</p>
+      <div class="flex items-center gap-4">
+        <a href="#proyek" class="hover:text-indigo-600 font-semibold">Proyek</a>
+        <a href="#brief-wa" class="hover:text-indigo-600 font-semibold">Konsultasi</a>
+        <a href="https://www.instagram.com/ikkyyyyyy_25/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 font-semibold">Rizky</a>
+        <button onclick="openAdminModal()" class="text-slate-400 hover:text-slate-700 font-semibold cursor-pointer">Kelola (#admin)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 space-y-5 shadow-2xl border border-slate-100">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="pm-category" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700">Kategori</span>
+          <h3 id="pm-title" class="text-xl font-extrabold text-slate-900 mt-2">Judul Proyek</h3>
+        </div>
+        <button onclick="closeProjectModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700 cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm text-slate-600">
+        <div>
+          <p class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-1">Masalah &amp; Solusi</p>
+          <p id="pm-problem-solution" class="leading-relaxed"></p>
+        </div>
+
+        <div>
+          <p class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-1.5">Fitur Utama</p>
+          <ul id="pm-features" class="list-disc list-inside space-y-1 text-slate-700"></ul>
+        </div>
+
+        <div>
+          <p class="font-extrabold text-slate-900 text-xs uppercase tracking-wider mb-1.5">Tech Stack</p>
+          <div id="pm-stack" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <a id="pm-demo-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+          Buka Live Demo ↗
+        </a>
+        <a href="#brief-wa" onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+          Pesan Website Serupa
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL (#admin) -->
+  <div id="admin-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Panel Kelola Portofolio (#admin)</h3>
+          <p class="text-xs text-slate-500">Perubahan disimpan otomatis di localStorage browser ini</p>
+        </div>
+        <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700 cursor-pointer">✕</button>
+      </div>
+
+      <!-- PIN Gate (No PIN hint displayed publicly) -->
+      <div id="admin-gate" class="p-8 max-w-sm mx-auto my-auto text-center space-y-4">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mx-auto font-extrabold text-lg">🔐</div>
+        <div>
+          <h4 class="text-base font-extrabold text-slate-900">Akses Pengelola</h4>
+          <p class="text-xs text-slate-500 mt-1">Masukkan PIN untuk mengelola proyek, nomor WhatsApp, dan profil.</p>
+        </div>
+        <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Masukkan PIN" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center font-bold tracking-widest outline-none focus:border-indigo-600" />
+        <p id="admin-pin-err" class="text-xs font-semibold text-rose-600 hidden">PIN salah. Silakan coba lagi.</p>
+        <button onclick="unlockAdmin()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer">Masuk</button>
+      </div>
+
+      <!-- Admin Workspace -->
+      <div id="admin-workspace" class="hidden flex-1 overflow-y-auto p-6 space-y-6 text-xs">
+        <!-- Profile & WA Settings -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold text-slate-900">1. Profil &amp; Kontak WhatsApp</h4>
+            <button onclick="saveAdminProfile()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer">Simpan Profil</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="font-bold text-slate-600 block mb-1">Nama Ditampilkan</label>
+              <input id="adm-profile-name" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-600 block mb-1">Nomor WhatsApp Tujuan Brief (format 628...)</label>
+              <input id="adm-wa" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold" />
+            </div>
+          </div>
+
+          <div>
+            <label class="font-bold text-slate-600 block mb-1">Ringkasan Profil / Bio Singkat</label>
+            <textarea id="adm-bio" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white"></textarea>
+          </div>
+
+          <div class="max-w-xs">
+            <label class="font-bold text-slate-600 block mb-1">Ubah PIN Admin (Opsional)</label>
+            <input id="adm-new-pin" type="password" placeholder="PIN baru (min. 4 digit)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+          </div>
+        </div>
+
+        <!-- Add / Edit Project Form -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 id="adm-form-title" class="text-sm font-extrabold text-slate-900">2. Tambah Proyek Baru</h4>
+            <button id="adm-cancel-edit" onclick="resetProjectForm()" class="hidden text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer">Batal Edit</button>
+          </div>
+
+          <input id="adm-proj-id" type="hidden" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="font-bold text-slate-600 block mb-1">Judul Proyek *</label>
+              <input id="adm-proj-title" type="text" placeholder="Nama proyek" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-600 block mb-1">Kategori</label>
+              <select id="adm-proj-cat" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
+                <option value="ecommerce">E-Commerce &amp; Katalog</option>
+                <option value="webapp">Web App &amp; Sistem</option>
+                <option value="edukasi">Edukasi &amp; Interaktif</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-bold text-slate-600 block mb-1">Tautan Live Demo (Opsional)</label>
+              <input id="adm-proj-url" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="font-bold text-slate-600 block mb-1">Ringkasan Singkat (Kartu)</label>
+              <input id="adm-proj-summary" type="text" placeholder="Deskripsi singkat untuk kartu katalog" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-600 block mb-1">Tech Stack (pisahkan dengan koma)</label>
+              <input id="adm-proj-stack" type="text" placeholder="HTML, Tailwind CSS, JavaScript" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="font-bold text-slate-600 block mb-1">Masalah &amp; Solusi (Detail Modal)</label>
+            <textarea id="adm-proj-ps" rows="2" placeholder="Jelaskan masalah pengguna dan bagaimana website ini menyelesaikannya" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white"></textarea>
+          </div>
+
+          <div>
+            <label class="font-bold text-slate-600 block mb-1">Fitur Utama (pisahkan dengan tanda | )</label>
+            <input id="adm-proj-features" type="text" placeholder="Fitur 1 | Fitur 2 | Fitur 3" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+          </div>
+
+          <button onclick="saveProjectFromForm()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">
+            Simpan Proyek
+          </button>
+        </div>
+
+        <!-- Existing Projects List -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold text-slate-900">3. Daftar Proyek Tersimpan</h4>
+            <button onclick="restoreDefaultProjects()" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">Kembalikan Default</button>
+          </div>
+          <div id="adm-projects-list" class="divide-y divide-slate-200"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      PROFILE: 'rh_portfolio_profile_v1',
+      PROJECTS: 'rh_portfolio_projects_v1'
+    };
+
+    const DEFAULT_PROFILE = {
+      name: 'Rizky Halilintar',
+      waNumber: '6281234567890',
+      pin: '1026',
+      bio: 'Pelajar SMA kelas X di program kelas digital yang merancang dan men-deploy website fungsional untuk kebutuhan usaha, katalog produk, dan media pembelajaran interaktif. Fokus pada pembuatan website yang cepat, responsif, dan terstruktur dari prototipe hingga live deployment menggunakan HTML, Tailwind CSS, JavaScript, integrasi Google Apps Script/Sheets, serta alur Git & Vercel.'
+    };
+
+    const DEFAULT_PROJECTS = [
+      {
+        id: 'rizky-tech',
+        title: 'Rizky Tech',
+        category: 'ecommerce',
+        categoryLabel: 'E-Commerce & Katalog',
+        summary: 'Katalog & showcase laptop/gadget dengan filter, perbandingan spesifikasi, simulasi cicilan/trade-in, dan checkout WhatsApp.',
+        problemSolution: 'Pembeli laptop sering kesulitan membandingkan spesifikasi antar unit dan menghitung estimasi cicilan atau tukar tambah sebelum menghubungi penjual. Rizky Tech menyatukan filter unit, perbandingan spesifikasi, simulasi cicilan/trade-in, serta format pesanan WhatsApp dalam satu halaman.',
+        features: [
+          'Filter kategori & pencarian unit laptop/gadget secara instan',
+          'Perbandingan spesifikasi berdampingan antar perangkat',
+          'Simulasi cicilan & taksiran awal trade-in',
+          'Alur checkout terformat otomatis ke WhatsApp'
+        ],
+        stack: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Vercel'],
+        demoUrl: 'https://rizky-tech.vercel.app/'
+      },
+      {
+        id: 'rizky-cell',
+        title: 'Rizky Cell',
+        category: 'ecommerce',
+        categoryLabel: 'E-Commerce & Katalog',
+        summary: 'Katalog ponsel & estimasi biaya servis/perbaikan dengan alur informasi yang jelas untuk calon pelanggan.',
+        problemSolution: 'Pelanggan konter sering menanyakan ketersediaan unit dan perkiraan biaya perbaikan dasar secara berulang. Rizky Cell menyajikan katalog ponsel dan estimasi biaya servis agar pelanggan mendapat gambaran awal sebelum memesan.',
+        features: [
+          'Katalog produk ponsel & informasi layanan servis',
+          'Estimasi biaya perbaikan yang mudah dipahami',
+          'Tata letak responsif untuk akses cepat dari ponsel'
+        ],
+        stack: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Vercel'],
+        demoUrl: 'https://rizky-cell.vercel.app/'
+      },
+      {
+        id: 'kuliner-order',
+        title: 'Proyek Kuliner / Pemesanan Makanan (EatUp & Teras Kapurung Lezat)',
+        category: 'ecommerce',
+        categoryLabel: 'E-Commerce & Katalog',
+        summary: 'Landing page & pemesanan menu makanan yang memudahkan pelanggan memilih menu dan mengirim pesanan.',
+        problemSolution: 'Usaha kuliner membutuhkan tampilan menu yang menggugah selera dan cara pemesanan yang ringkas tanpa membuat pembeli bingung di tengah chat.',
+        features: [
+          'Etalase menu makanan & informasi produk yang jelas',
+          'Pilihan item dan alur pemesanan langsung',
+          'Tampilan bersih di layar HP maupun desktop'
+        ],
+        stack: ['HTML5', 'Tailwind CSS', 'JavaScript'],
+        demoUrl: 'https://eatup.oneapp.dev'
+      },
+      {
+        id: 'rizky-mart-pos',
+        title: 'Rizky Mart (Web POS)',
+        category: 'webapp',
+        categoryLabel: 'Web App & Sistem',
+        summary: 'Aplikasi kasir berbasis web yang terhubung dengan Google Apps Script & Google Sheets.',
+        problemSolution: 'Pencatatan transaksi harian secara manual rawan selisih hitung dan tercecer. Rizky Mart menyediakan antarmuka kasir berbasis web yang terhubung ke Google Apps Script dan Google Sheets untuk pencatatan data yang terstruktur.',
+        features: [
+          'Antarmuka kasir/transaksi berbasis browser',
+          'Integrasi data ke Google Apps Script & Google Sheets',
+          'Perhitungan total belanja otomatis dan rapi'
+        ],
+        stack: ['HTML5', 'CSS', 'JavaScript', 'Google Apps Script', 'Google Sheets'],
+        demoUrl: ''
+      },
+      {
+        id: 'vocab-app',
+        title: 'Aplikasi Belajar Kosakata Bahasa Inggris',
+        category: 'edukasi',
+        categoryLabel: 'Edukasi & Interaktif',
+        summary: 'Web belajar interaktif berbasis kosakata dengan antarmuka modern untuk latihan mandiri.',
+        problemSolution: 'Menghafal kosakata dari daftar statis sering terasa membosankan. Aplikasi ini menghadirkan latihan kosakata interaktif dengan antarmuka modern yang ringan dibuka.',
+        features: [
+          'Latihan kosakata interaktif berbasis web',
+          'Antarmuka modern bergaya glassmorphism',
+          'Dapat diakses langsung lewat browser tanpa instalasi berat'
+        ],
+        stack: ['HTML5', 'Tailwind CSS', 'JavaScript'],
+        demoUrl: ''
+      },
+      {
+        id: 'wedding-organizer',
+        title: 'Undangan Digital & Katalog Wedding Organizer',
+        category: 'webapp',
+        categoryLabel: 'Web App & Sistem',
+        summary: 'Undangan digital & katalog vendor wedding organizer dengan countdown, peta lokasi, konfirmasi RSVP, dan panel kelola.',
+        problemSolution: 'Tamu undangan dan calon klien WO membutuhkan akses cepat ke jadwal acara, lokasi, konfirmasi kehadiran, serta katalog paket yang terorganisir.',
+        features: [
+          'Hitung mundur waktu acara (countdown)',
+          'Integrasi peta lokasi & konfirmasi RSVP',
+          'Katalog paket/vendor beserta panel kelola'
+        ],
+        stack: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Vercel'],
+        demoUrl: ''
+      },
+      {
+        id: 'perfect-tense-ar',
+        title: 'Simple Perfect Tense Adventure AR Game',
+        category: 'edukasi',
+        categoryLabel: 'Edukasi & Interaktif',
+        summary: 'Game edukasi bahasa Inggris berbasis web interaktif untuk materi Simple Perfect Tense di kelas digital.',
+        problemSolution: 'Materi tata bahasa seperti Simple Perfect Tense sering dianggap kaku oleh siswa. Game edukasi ini membungkus latihan menjadi pengalaman interaktif berbasis web.',
+        features: [
+          'Latihan interaktif materi Simple Perfect Tense',
+          'Visual 3D & interaksi berbasis browser',
+          'Umpan balik audio dan permainan edukatif'
+        ],
+        stack: ['HTML5', 'Tailwind CSS', 'Three.js', 'MediaPipe Hands', 'Web Audio API'],
+        demoUrl: ''
+      }
+    ];
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    let profile = loadStorage(STORAGE_KEYS.PROFILE, DEFAULT_PROFILE);
+    let projects = loadStorage(STORAGE_KEYS.PROJECTS, DEFAULT_PROJECTS);
+    let currentFilter = 'all';
+    let adminUnlocked = false;
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const dot = document.getElementById('toast-dot');
+      const text = document.getElementById('toast-text');
+      text.textContent = message;
+      dot.className = `w-2.5 h-2.5 rounded-full ${isError ? 'bg-rose-400' : 'bg-emerald-400'}`;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._rhToastTimer);
+      window._rhToastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function renderProfile() {
+      document.title = `${profile.name} — Web Developer & Digital Builder`;
+      document.getElementById('nav-name').textContent = profile.name;
+      document.getElementById('footer-name').textContent = profile.name;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      document.getElementById('hero-bio').innerHTML = profile.bio;
+      document.getElementById('hero-project-count').textContent = `${projects.length} Proyek`;
+    }
+
+    function setProjectFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.pf-btn').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'pf-btn px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition'
+          : 'pf-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/80 hover:bg-white text-slate-700 border border-slate-200 cursor-pointer transition';
+      });
+      renderProjects();
+    }
+
+    const CATEGORY_LABELS = {
+      ecommerce: 'E-Commerce & Katalog',
+      webapp: 'Web App & Sistem',
+      edukasi: 'Edukasi & Interaktif'
+    };
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = currentFilter === 'all'
+        ? projects
+        : projects.filter(p => p.category === currentFilter);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-sm text-slate-500">Belum ada proyek pada kategori ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const label = CATEGORY_LABELS[p.category] || p.categoryLabel || 'Proyek';
+        const stackBadges = (p.stack || []).slice(0, 3).map(s =>
+          `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">${s}</span>`
+        ).join('');
+
+        return `
+          <article onclick="openProjectModal('${p.id}')" class="glass-card rounded-3xl p-6 flex flex-col justify-between cursor-pointer">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">${label}</span>
+                ${p.demoUrl ? `<span class="text-[11px] font-bold text-emerald-600">● Live</span>` : `<span class="text-[11px] font-semibold text-slate-400">Studi Kasus</span>`}
+              </div>
+
+              <h3 class="text-lg font-extrabold text-slate-900 leading-snug">${p.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${p.summary}</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 space-y-3">
+              <div class="flex flex-wrap gap-1.5">${stackBadges}</div>
+              <div class="flex items-center justify-between text-xs font-bold text-indigo-600">
+                <span>Lihat Detail &amp; Fitur</span>
+                <span>→</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openProjectModal(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+
+      document.getElementById('pm-category').textContent = CATEGORY_LABELS[p.category] || p.categoryLabel || 'Proyek';
+      document.getElementById('pm-title').textContent = p.title;
+      document.getElementById('pm-problem-solution').textContent = p.problemSolution || p.summary;
+
+      const featList = document.getElementById('pm-features');
+      featList.innerHTML = (p.features || []).map(f => `<li>${f}</li>`).join('') || '<li>Dirancang responsif dan fungsional sesuai kebutuhan.</li>';
+
+      const stackBox = document.getElementById('pm-stack');
+      stackBox.innerHTML = (p.stack || []).map(s =>
+        `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold">${s}</span>`
+      ).join('');
+
+      const demoLink = document.getElementById('pm-demo-link');
+      if (p.demoUrl) {
+        demoLink.href = p.demoUrl;
+        demoLink.classList.remove('hidden');
+      } else {
+        demoLink.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Brief Builder & WhatsApp
+    function buildBriefMessage() {
+      const clientName = document.getElementById('brief-client-name').value.trim() || '(Belum diisi)';
+      const webType = document.getElementById('brief-website-type').value;
+      const pkg = document.getElementById('brief-package').value;
+      const notes = document.getElementById('brief-notes').value.trim() || '-';
+
+      return `Halo ${profile.name}, saya ingin berkonsultasi / memesan website:
+
+• Nama / Usaha: ${clientName}
+• Jenis Website: ${webType}
+• Kisaran Paket / Fitur: ${pkg}
+• Catatan Kebutuhan: ${notes}`;
+    }
+
+    function updateBriefPreview() {
+      document.getElementById('brief-preview').textContent = buildBriefMessage();
+    }
+
+    function copyBriefText() {
+      const text = buildBriefMessage();
+      navigator.clipboard?.writeText(text);
+      showToast('Ringkasan brief disalin ke clipboard');
+    }
+
+    function sendBriefToWhatsApp() {
+      const clientName = document.getElementById('brief-client-name').value.trim();
+      if (!clientName) {
+        showToast('Isi nama Anda atau nama usaha terlebih dahulu', true);
+        document.getElementById('brief-client-name').focus();
+        return;
+      }
+
+      const cleanWa = (profile.waNumber || '').replace(/\D/g, '');
+      if (!cleanWa) {
+        showToast('Nomor WhatsApp tujuan belum diatur', true);
+        return;
+      }
+
+      const url = `https://wa.me/${cleanWa}?text=${encodeURIComponent(buildBriefMessage())}`;
+      window.open(url, '_blank');
+      showToast('Membuka WhatsApp dengan ringkasan brief...');
+    }
+
+    // Admin Panel (#admin)
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (adminUnlocked) {
+        renderAdminWorkspace();
+      } else {
+        document.getElementById('admin-gate').classList.remove('hidden');
+        document.getElementById('admin-workspace').classList.add('hidden');
+        document.getElementById('admin-pin-input').value = '';
+        document.getElementById('admin-pin-err').classList.add('hidden');
+      }
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname);
+      }
+    }
+
+    function unlockAdmin() {
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      if (entered === profile.pin) {
+        adminUnlocked = true;
+        renderAdminWorkspace();
+      } else {
+        document.getElementById('admin-pin-err').classList.remove('hidden');
+      }
+    }
+
+    function renderAdminWorkspace() {
+      document.getElementById('admin-gate').classList.add('hidden');
+      document.getElementById('admin-workspace').classList.remove('hidden');
+
+      document.getElementById('adm-profile-name').value = profile.name;
+      document.getElementById('adm-wa').value = profile.waNumber;
+      document.getElementById('adm-bio').value = profile.bio;
+      document.getElementById('adm-new-pin').value = '';
+
+      renderAdminProjectsList();
+    }
+
+    function saveAdminProfile() {
+      profile.name = document.getElementById('adm-profile-name').value.trim() || 'Rizky Halilintar';
+      profile.waNumber = document.getElementById('adm-wa').value.replace(/\D/g, '') || profile.waNumber;
+      profile.bio = document.getElementById('adm-bio').value.trim() || profile.bio;
+
+      const newPin = document.getElementById('adm-new-pin').value.trim();
+      if (newPin.length >= 4) {
+        profile.pin = newPin;
+        document.getElementById('adm-new-pin').value = '';
+      }
+
+      saveStorage(STORAGE_KEYS.PROFILE, profile);
+      renderProfile();
+      updateBriefPreview();
+      showToast('Profil & nomor WhatsApp disimpan');
+    }
+
+    function saveProjectFromForm() {
+      const editId = document.getElementById('adm-proj-id').value;
+      const title = document.getElementById('adm-proj-title').value.trim();
+      const category = document.getElementById('adm-proj-cat').value;
+      const demoUrl = document.getElementById('adm-proj-url').value.trim();
+      const summary = document.getElementById('adm-proj-summary').value.trim();
+      const problemSolution = document.getElementById('adm-proj-ps').value.trim();
+      const featuresRaw = document.getElementById('adm-proj-features').value.trim();
+      const stackRaw = document.getElementById('adm-proj-stack').value.trim();
+
+      if (!title) {
+        showToast('Judul proyek wajib diisi', true);
+        return;
+      }
+
+      const itemData = {
+        id: editId || ('proj-' + Date.now()),
+        title,
+        category,
+        categoryLabel: CATEGORY_LABELS[category] || category,
+        demoUrl,
+        summary: summary || problemSolution || 'Proyek web fungsional & responsif.',
+        problemSolution: problemSolution || summary || 'Dirancang untuk menjawab kebutuhan pengguna secara praktis.',
+        features: featuresRaw ? featuresRaw.split('|').map(s => s.trim()).filter(Boolean) : ['Antarmuka responsif', 'Alur penggunaan jelas'],
+        stack: stackRaw ? stackRaw.split(',').map(s => s.trim()).filter(Boolean) : ['HTML5', 'Tailwind CSS', 'JavaScript']
+      };
+
+      if (editId) {
+        const idx = projects.findIndex(p => p.id === editId);
+        if (idx !== -1) projects[idx] = itemData;
+        showToast('Proyek berhasil diperbarui');
+      } else {
+        projects.unshift(itemData);
+        showToast('Proyek baru ditambahkan');
+      }
+
+      saveStorage(STORAGE_KEYS.PROJECTS, projects);
+      resetProjectForm();
+      renderProfile();
+      renderProjects();
+      renderAdminProjectsList();
+    }
+
+    function editProjectInAdmin(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+
+      document.getElementById('adm-form-title').textContent = '2. Edit Proyek';
+      document.getElementById('adm-cancel-edit').classList.remove('hidden');
+      document.getElementById('adm-proj-id').value = p.id;
+      document.getElementById('adm-proj-title').value = p.title;
+      document.getElementById('adm-proj-cat').value = p.category;
+      document.getElementById('adm-proj-url').value = p.demoUrl || '';
+      document.getElementById('adm-proj-summary').value = p.summary || '';
+      document.getElementById('adm-proj-ps').value = p.problemSolution || '';
+      document.getElementById('adm-proj-features').value = (p.features || []).join(' | ');
+      document.getElementById('adm-proj-stack').value = (p.stack || []).join(', ');
+    }
+
+    function resetProjectForm() {
+      document.getElementById('adm-form-title').textContent = '2. Tambah Proyek Baru';
+      document.getElementById('adm-cancel-edit').classList.add('hidden');
+      document.getElementById('adm-proj-id').value = '';
+      document.getElementById('adm-proj-title').value = '';
+      document.getElementById('adm-proj-url').value = '';
+      document.getElementById('adm-proj-summary').value = '';
+      document.getElementById('adm-proj-ps').value = '';
+      document.getElementById('adm-proj-features').value = '';
+      document.getElementById('adm-proj-stack').value = '';
+    }
+
+    function deleteProjectInAdmin(id) {
+      projects = projects.filter(p => p.id !== id);
+      saveStorage(STORAGE_KEYS.PROJECTS, projects);
+      renderProfile();
+      renderProjects();
+      renderAdminProjectsList();
+      showToast('Proyek dihapus');
+    }
+
+    function restoreDefaultProjects() {
+      if (!confirm('Kembalikan daftar proyek ke data bawaan?')) return;
+      projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+      saveStorage(STORAGE_KEYS.PROJECTS, projects);
+      renderProfile();
+      renderProjects();
+      renderAdminProjectsList();
+      showToast('Daftar proyek dikembalikan ke default');
+    }
+
+    function renderAdminProjectsList() {
+      const container = document.getElementById('adm-projects-list');
+      container.innerHTML = projects.map(p => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-extrabold text-slate-900">${p.title}</p>
+            <p class="text-[11px] text-slate-500">${CATEGORY_LABELS[p.category] || p.category} ${p.demoUrl ? '• ' + p.demoUrl : ''}</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <button onclick="editProjectInAdmin('${p.id}')" class="text-indigo-600 hover:underline font-bold cursor-pointer">Edit</button>
+            <button onclick="deleteProjectInAdmin('${p.id}')" class="text-rose-600 hover:underline font-bold cursor-pointer">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    ['brief-client-name', 'brief-website-type', 'brief-package', 'brief-notes'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateBriefPreview);
+      document.getElementById(id).addEventListener('change', updateBriefPreview);
+    });
+
+    document.getElementById('admin-pin-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') unlockAdmin();
+    });
+
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#admin') openAdminModal();
+    });
+
+    renderProfile();
+    renderProjects();
+    updateBriefPreview();
+
+    if (window.location.hash === '#admin') {
+      openAdminModal();
+    }
+  </script>
+</body>
+</html>
